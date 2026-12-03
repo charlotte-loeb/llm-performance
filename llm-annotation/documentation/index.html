@@ -467,6 +467,11 @@ Article text: {{article}}</pre>
 					</tbody>
 					</table>
 
+					<h4>Further agreement coefficients (interactive app only)</h4>
+					<p>
+						Besides percentage agreement and Krippendorff's alpha, the <a href="../interactive-app" data-role="internal">interactive app</a> shows four further coefficients between the human gold standard and each model and the majority vote: Brennan and Prediger's kappa, Cohen's/Conger's kappa, Scott's/Fleiss' pi and Gwet's AC1. They are not reported in the manuscript. They are computed with the R package <code>irrCAC</code> (<code>bp.coeff.raw</code>, <code>conger.kappa.raw</code>, <code>fleiss.kappa.raw</code>, <code>gwet.ac1.raw</code>) by <code>compute_extended_coefficients.R</code> in the replication package below, from the same input files, units and majority vote as <code>compute_reliability.R</code>. Only units with a non-missing code from both coders enter, so the numbers of units are identical to <code>n_Units</code> above. All four coefficients are unweighted (nominal), also for TONE, for which Krippendorff's alpha uses the ordinal metric. With two coders, Conger's kappa equals Cohen's kappa and Fleiss' kappa equals Scott's pi. The output, <code>reliability_extended.rds</code> (68 rows: 17 coding tasks &times; 4 comparisons; columns <code>Level</code>, <code>Variable</code>, <code>Comparison</code>, <code>n_Units</code>, <code>Brennan_Prediger</code>, <code>Conger_Kappa</code>, <code>Fleiss_Pi</code>, <code>Gwet_AC1</code>), is read by the app as <code>llm_reliability_extended.rds</code>.
+					</p>
+
 					<h4>Replication of the reliability step</h4>
 					<p>
 						A self-contained replication package re-computes the two elements used in the analysis (<code>res_indiv</code>, <code>res_consensus</code>). It takes the harmonized zero-shot codings and the human gold standard as input. Its output is identical to <code>icr_list_harmonized.rds</code> on all 92 cells (agreement, alpha and number of units). Run it with <code>Rscript compute_reliability.R</code> (about 15 seconds; requires the tidyverse and <code>tidycomm</code>). All files are read and written inside the folder.
@@ -482,6 +487,10 @@ Article text: {{article}}</pre>
 						<tr>
 							<td><code>compute_reliability.R</code></td>
 							<td>Majority vote and reliability computation (agreement and Krippendorff's alpha per coding task and comparison)</td>
+						</tr>
+						<tr>
+							<td><code>compute_extended_coefficients.R</code></td>
+							<td>Further coefficients for the interactive app (Brennan and Prediger's kappa, Cohen's/Conger's kappa, Scott's/Fleiss' pi, Gwet's AC1; unweighted); requires the tidyverse and <code>irrCAC</code></td>
 						</tr>
 						<tr>
 							<td><code>data/&lt;level&gt;_human.tsv</code></td>
@@ -506,6 +515,10 @@ Article text: {{article}}</pre>
 						<tr>
 							<td><code>reliability.rds</code></td>
 							<td><code>list(res_indiv, res_consensus)</code> in the column layout of <code>icr_list_harmonized.rds</code>; the analysis scripts can read it in place of that file</td>
+						</tr>
+						<tr>
+							<td><code>reliability_extended.tsv</code> / <code>.rds</code></td>
+							<td>Output of <code>compute_extended_coefficients.R</code>: one row per coding task and comparison (68 rows) with the four further coefficients and the number of units</td>
 						</tr>
 					</tbody>
 					</table>
