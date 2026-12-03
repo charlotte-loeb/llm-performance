@@ -52,7 +52,7 @@
 							<td>Expert survey data, public version</td>
 						</tr>
 						<tr>
-							<td><code>icr_list1.rds</code></td>
+							<td><code>icr_list_harmonized.rds</code></td>
 							<td>LLM&ndash;human reliability per variable</td>
 						</tr>
 						<tr>
@@ -86,8 +86,8 @@
 							<td>Expert survey, public version: 17 experts rate the prompts for 17 variables on need for information, need for interpretation, clarity and completeness (1&ndash;5); columns <code>&lt;item&gt;&lt;dimension&gt;</code>, e.g. <code>toneinterpret</code></td>
 						</tr>
 						<tr>
-							<td><code>icr_list1.rds</code></td>
-							<td>LLM&ndash;human reliability per variable: list with <code>res_consensus</code> (majority vote) and <code>res_indiv</code> (one row per model &times; variable); columns <code>Variable</code>, <code>Level</code>, <code>Krippendorffs_Alpha</code>, <code>Agreement</code> (0&ndash;1), and <code>Comparison</code> (model name, <code>res_indiv</code> only)</td>
+							<td><code>icr_list_harmonized.rds</code></td>
+							<td>LLM&ndash;human reliability per variable (party affiliation codes of the LLMs harmonized before the reliability computation): list with <code>res_consensus</code> (majority vote) and <code>res_indiv</code> (one row per model &times; variable); columns <code>Variable</code>, <code>Level</code>, <code>Krippendorffs_Alpha</code>, <code>Agreement</code> (0&ndash;1), and <code>Comparison</code> (model name, <code>res_indiv</code> only)</td>
 						</tr>
 						<tr>
 							<td><code>overview_human_icr.sav</code></td>
@@ -96,7 +96,7 @@
 					</tbody>
 					</table>
 					<p>
-						How <code>icr_list1.rds</code> was produced from the human and LLM codings (prompts, models and API settings, majority vote, reliability computation; SI Appendix S3) is documented in the section <a href="../documentation" data-role="internal">LLM Annotation &ndash; Documentation</a>.
+						How <code>icr_list_harmonized.rds</code> was produced from the human and LLM codings (prompts, models and API settings, majority vote, reliability computation; SI Appendix S3) is documented in the section <a href="../documentation" data-role="internal">LLM Annotation &ndash; Documentation</a>.
 					</p>
 
 					<h4>Manuscript elements and output files</h4>
