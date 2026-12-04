@@ -20,7 +20,10 @@
 				<div class="col-sm-10">
 					<h3>Interactive App</h3>
 					<p>
-						The interactive app presents the results of the study for all models and both reliability measures. It shows the LLM&ndash;human reliability for each of the 17 coding tasks, the expert ratings of the coding tasks, and the regressions of LLM&ndash;human reliability on need for information and need for interpretation, with or without controls for the clarity and completeness of the instructions. The app uses the same data, labels, colours, reference lines and statistics as the figures in the manuscript and the <a href="../supplementary-information" data-role="internal">Supplementary Information</a>.
+						The interactive app presents the results of the study for all models and nine reliability measures. It shows the LLM&ndash;human reliability for each of the 17 coding tasks, the expert ratings of the coding tasks, and the regressions of LLM&ndash;human reliability on need for information and need for interpretation, with or without controls for the clarity and completeness of the instructions. The app uses the same data, labels, colours, reference lines and statistics as the figures in the manuscript and the SI Appendix.
+					</p>
+					<p>
+						The manuscript reports percentage agreement and Krippendorff's &alpha;. Percentage agreement is identical to accuracy and is labelled &ldquo;Percentage agreement/accuracy&rdquo; in the app. In addition, the app shows Brennan and Prediger's &kappa;, Cohen's/Conger's &kappa;, Scott's/Fleiss' &pi; and Gwet's AC<sub>1</sub>. These four coefficients are unweighted (nominal), also for the ordinal Tone variable, and are computed on the same units as &alpha;. Their dashed reference line is drawn at 0.60, as for &alpha;. The app also shows precision, recall and the F1 score, with the human code as the reference and the LLM code as the prediction. They are macro-averaged over all categories of a variable, also for yes/no variables, range from 0 to 1 and are shown without a reference line. How they were computed is described in the section <a href="../documentation" data-role="internal">LLM Annotation &ndash; Documentation</a>.
 					</p>
 					<p>
 						The app runs entirely in the browser (Shinylive/webR); no installation is needed. Loading R and the packages takes about 10&ndash;30 seconds on the first visit.

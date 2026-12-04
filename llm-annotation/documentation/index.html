@@ -462,14 +462,20 @@ Article text: {{article}}</pre>
 							<td>Precision, recall and F1 of the LLM majority-vote codes against the human gold standard (<code>yardstick</code>, macro-averaged, first level as reference)</td>
 							<td class="text-center">23</td>
 							<td><code>Level</code>, <code>Variable</code>, <code>precision</code>, <code>recall</code>, <code>f_meas</code></td>
-							<td class="text-center">No</td>
+							<td class="text-center">No (the same values are shown in the interactive app for the majority vote)</td>
 						</tr>
 					</tbody>
 					</table>
 
 					<h4>Further agreement coefficients (interactive app only)</h4>
 					<p>
-						Besides percentage agreement and Krippendorff's alpha, the <a href="../interactive-app" data-role="internal">interactive app</a> shows four further coefficients between the human gold standard and each model and the majority vote: Brennan and Prediger's kappa, Cohen's/Conger's kappa, Scott's/Fleiss' pi and Gwet's AC1. They are not reported in the manuscript. They are computed with the R package <code>irrCAC</code> (<code>bp.coeff.raw</code>, <code>conger.kappa.raw</code>, <code>fleiss.kappa.raw</code>, <code>gwet.ac1.raw</code>) by <code>compute_extended_coefficients.R</code> in the replication package below, from the same input files, units and majority vote as <code>compute_reliability.R</code>. Only units with a non-missing code from both coders enter, so the numbers of units are identical to <code>n_Units</code> above. All four coefficients are unweighted (nominal), also for TONE, for which Krippendorff's alpha uses the ordinal metric. With two coders, Conger's kappa equals Cohen's kappa and Fleiss' kappa equals Scott's pi. The output, <code>reliability_extended.rds</code> (68 rows: 17 coding tasks &times; 4 comparisons; columns <code>Level</code>, <code>Variable</code>, <code>Comparison</code>, <code>n_Units</code>, <code>Brennan_Prediger</code>, <code>Conger_Kappa</code>, <code>Fleiss_Pi</code>, <code>Gwet_AC1</code>), is read by the app as <code>llm_reliability_extended.rds</code>.
+						Besides percentage agreement and Krippendorff's alpha, the <a href="../interactive-app" data-role="internal">interactive app</a> shows four further coefficients between the human gold standard and each model and the majority vote: Brennan and Prediger's kappa, Cohen's/Conger's kappa, Scott's/Fleiss' pi and Gwet's AC1. They are not reported in the manuscript. They are computed with the R package <code>irrCAC</code> (<code>bp.coeff.raw</code>, <code>conger.kappa.raw</code>, <code>fleiss.kappa.raw</code>, <code>gwet.ac1.raw</code>) by <code>compute_extended_coefficients.R</code> in the replication package below, from the same input files, units and majority vote as <code>compute_reliability.R</code>. Only units with a non-missing code from both coders enter, so the numbers of units are identical to <code>n_Units</code> above. All four coefficients are unweighted (nominal), also for TONE, for which Krippendorff's alpha uses the ordinal metric. With two coders, Conger's kappa equals Cohen's kappa and Fleiss' kappa equals Scott's pi.
+					</p>
+					<p>
+						The same script also computes precision, recall and the F1 score. The human code is treated as the truth and the LLM code as the prediction, on the same units. The three measures are computed per category and macro-averaged over all categories that occur in either coding, also for yes/no variables (so they average the &ldquo;yes&rdquo; and the &ldquo;no&rdquo; category). A category the LLM never assigned has no precision, and a category absent from the gold standard has no recall; such undefined values are left out of the average. F1 is computed per category and set to 0 when precision and recall are both 0. For the majority vote, the results are identical to <code>res_trad</code> in <code>icr_list_harmonized.rds</code>; the script extends them to the three individual models. Percentage agreement equals accuracy, so the app labels it &ldquo;Percentage agreement/accuracy&rdquo;.
+					</p>
+					<p>
+						The output, <code>reliability_extended.rds</code> (68 rows: 17 coding tasks &times; 4 comparisons; columns <code>Level</code>, <code>Variable</code>, <code>Comparison</code>, <code>n_Units</code>, <code>Brennan_Prediger</code>, <code>Conger_Kappa</code>, <code>Fleiss_Pi</code>, <code>Gwet_AC1</code>, <code>Precision</code>, <code>Recall</code>, <code>F1</code>), is read by the app as <code>llm_reliability_extended.rds</code>.
 					</p>
 
 					<h4>Replication of the reliability step</h4>
@@ -490,7 +496,7 @@ Article text: {{article}}</pre>
 						</tr>
 						<tr>
 							<td><code>compute_extended_coefficients.R</code></td>
-							<td>Further coefficients for the interactive app (Brennan and Prediger's kappa, Cohen's/Conger's kappa, Scott's/Fleiss' pi, Gwet's AC1; unweighted); requires the tidyverse and <code>irrCAC</code></td>
+							<td>Further coefficients for the interactive app (Brennan and Prediger's kappa, Cohen's/Conger's kappa, Scott's/Fleiss' pi, Gwet's AC1, unweighted; macro-averaged precision, recall and F1); requires the tidyverse and <code>irrCAC</code></td>
 						</tr>
 						<tr>
 							<td><code>data/&lt;level&gt;_human.tsv</code></td>
@@ -518,7 +524,7 @@ Article text: {{article}}</pre>
 						</tr>
 						<tr>
 							<td><code>reliability_extended.tsv</code> / <code>.rds</code></td>
-							<td>Output of <code>compute_extended_coefficients.R</code>: one row per coding task and comparison (68 rows) with the four further coefficients and the number of units</td>
+							<td>Output of <code>compute_extended_coefficients.R</code>: one row per coding task and comparison (68 rows) with the further coefficients (including precision, recall and F1) and the number of units</td>
 						</tr>
 					</tbody>
 					</table>
@@ -560,7 +566,7 @@ Article text: {{article}}</pre>
 
 					<h4>Material</h4>
 					<ul>
-						<li><a href="../../files/Zero Shot Reliability Repro Materials - R.zip" download="" target="_blank">Zero-Shot Reliability Replication Materials [ZIP]</a></li>
+						<li><a href="../../files/Zero Shot Reliability Repro Materials - R.zip" download="" target="_blank">Zero-Shot Reliability Replication Materials [ZIP]</a>Zero Shot Reliability Repro Materials - R.zip</li>
 					</ul>
 				</div>
 			</div>
